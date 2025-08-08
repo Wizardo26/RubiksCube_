@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rubik's Cube Game Online</title>
+    <meta name="description" content="A 3D Rubik's Cube game made with HTML, Three.js, and TypeScript">
+    <meta name="keywords" content="rubik cube,Threejs,three,webgl,3D,cube,game,online,minicode,play">
+    <meta name="author" content="Pengfei Wang">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at center, #1e1e1e, #000);
+            color: white;
+        }
+
+        #container {
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Floating Control Panel */
+        #status {
+            font-size: 16px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-item label {
+            font-weight: bold;
+        }
+
+        #order-select {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            background: #333;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        #order-select:hover {
+            background: #444;
+        }
+
+        button {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        #restore {
+            background: linear-gradient(135deg, #ff6b6b, #ff4b4b);
+        }
+
+        /* Bottom Right Label */
+        .cube-label {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(248, 226, 226, 0.1);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #ee0000;
+            letter-spacing: 1px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container"></div>
+
+    <div id="status">
+        <div class="status-item">
+            <label for="finish">Status:</label>
+        </div>
+
+        <div class="status-item">
+            <label for="order-select">Order:</label>
+            <select id="order-select">
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+            </select>
+        </div>
+
+        <div class="status-item">
+            <button id="restore">Restore</button>
+        </div>
+    </div>
+
+    <div class="cube-label">Rubik's Cube</div>
+
+    <script type="module" src="./out-tsc/src/index.js"></script>
+</body>
+
+</html>
